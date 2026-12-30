@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --color-obsidian: #0B0B0C;
+  --color-charcoal: #141416;
+  --color-cream: #F3EFE7;
+  --color-ivory: #F5F2EB;
+  --color-stone: #9C968D;
+  --color-ink: #161513;
+  --color-gold: #C6A87C;
+}
+
+:root {
+  --bg-obsidian: #0B0B0C;
+  --bg-charcoal: #141416;
+  --bg-cream: #F3EFE7;
+  --text-ivory: #F5F2EB;
+  --text-stone: #9C968D;
+  --text-ink: #161513;
+  --accent-gold: #C6A87C;
+  --border-hairline: rgba(245, 242, 235, 0.12);
+  --border-hairline-dark: rgba(22, 21, 19, 0.14);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-obsidian);
+    color: var(--text-ivory);
+    font-family: var(--font-sans);
+    scroll-behavior: auto;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: var(--bg-obsidian);
+    color: var(--text-ivory);
+  }
+}
+
+/* Custom hairline utility */
+.hairline-t {
+  border-top: 1px solid var(--border-hairline);
+}
+.hairline-b {
+  border-bottom: 1px solid var(--border-hairline);
+}
+.hairline-border {
+  border: 1px solid var(--border-hairline);
+}
+
+/* Subtle horizontal marquee for Signature Curation */
+@keyframes verre-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-verre-marquee {
+  display: flex;
+  width: max-content;
+  animation: verre-marquee 42s linear infinite;
+}
+
+.animate-verre-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Subtle Ken Burns motion for Hero image */
+@keyframes verre-kenburns {
+  0% {
+    transform: scale(1.02);
+  }
+  50% {
+    transform: scale(1.09);
+  }
+  100% {
+    transform: scale(1.02);
+  }
+}
+
+.animate-kenburns {
+  animation: verre-kenburns 28s ease-in-out infinite;
+}
+
+/* Luxury white + subtle champagne sheen sweep for Footer Wordmark */
+@keyframes verre-shimmer {
+  0% {
+    background-position: 120% 0;
+  }
+  100% {
+    background-position: -120% 0;
+  }
+}
+
+.verre-wordmark-shimmer {
+  background-image: linear-gradient(
+    110deg,
+    #F5F2EB 0%,
+    #F5F2EB 38%,
+    #C6A87C 49%,
+    #FFFFFF 55%,
+    #F5F2EB 66%,
+    #F5F2EB 100%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: verre-shimmer 5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-verre-marquee,
+  .animate-kenburns,
+  .verre-wordmark-shimmer {
+    animation: none;
+  }
+}
+
+/* Minimal scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0B0B0C;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(198, 168, 124, 0.35);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(198, 168, 124, 0.65);
+}
